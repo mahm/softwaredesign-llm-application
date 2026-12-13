@@ -2,12 +2,7 @@
 import { createHash } from "node:crypto";
 import { OpenRouter } from "@openrouter/sdk";
 import { chromium, type Browser, type Page } from "playwright";
-
-export const JEV_MODEL = "jev-1.14.0";
-export const DEEPSEEK_MODEL = "deepseek/deepseek-v4.1-flash-1017";
-
-export const DEFAULT_TASK =
-  "営業2課の佐藤さんが新しいノートPCで自宅からVPNに接続できないため、新規端末のVPN初回設定サポートの申請ページを探し、社員名に「佐藤」、部署に「営業2課」、緊急度に「至急（本日中）」、症状の概要に「新しいノートPCで自宅からVPN接続画面から先に進めない」を入力して申請手続きを進めてください。";
+import { LANGUAGE_MODEL } from "./constants.ts";
 
 export type ElementKind = "click" | "fill" | "select";
 export type OperationType = "CLICK" | "TYPE_TEXT" | "SELECT" | "DONE" | "BLOCKED";
@@ -217,7 +212,7 @@ export async function generateFieldText(params: {
   const started = performance.now();
   const completion = await params.openRouter.chat.send({
     chatRequest: {
-      model: DEEPSEEK_MODEL,
+      model: LANGUAGE_MODEL,
       messages: [
         {
           role: "system",

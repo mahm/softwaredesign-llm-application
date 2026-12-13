@@ -2,7 +2,6 @@
 
 本ディレクトリには、Software Design連載「実践LLMアプリケーション開発」第41回で解説しているサンプルコードを収録しています。
 ローカルで起動するWebサイト「社内IT申請ポータル」を対象に、Playwrightと意思決定モデルJev、DeepSeekを組み合わせたブラウジングエージェントを動かします。
-あわせて、同じタスクをDeepSeek単独で実行した場合との比較も試せます。
 
 ## 動作環境
 
@@ -42,6 +41,7 @@ npm run check
 |---|---|---|
 | [`server/app.ts`](server/app.ts) | Node.js標準の`http`モジュールで起動するローカルWebサイト「社内IT申請ポータル」 | （各サンプルから自動起動。単体で確認するときは`npm run portal`） |
 | [`samples/browser.ts`](samples/browser.ts) | Playwrightの起動、操作できる要素の抽出、画面状態のハッシュ値算出、ブラウザ操作の実行をまとめた共通処理 | （各サンプルから呼び出し） |
+| [`samples/constants.ts`](samples/constants.ts) | 各サンプルで共通して使うモデル名とタスク定義 | （各サンプルから読み込み） |
 | [`samples/01-observe-page.ts`](samples/01-observe-page.ts) | 操作できる要素を番号付きの一覧として抽出し、表示テキストやハッシュ値とあわせて出力 | `node samples/01-observe-page.ts` |
 | [`samples/02-jev-action-loop.ts`](samples/02-jev-action-loop.ts) | 1回のリクエストでJevに次の操作を選ばせ、文字入力が必要なときだけDeepSeekを呼び出す基本ループ | `node samples/02-jev-action-loop.ts` |
 | [`samples/03-guarded-hybrid-agent.ts`](samples/03-guarded-hybrid-agent.ts) | 要素の実在確認、画面変化の監視、取り消せない操作の一時停止、DeepSeekへのフォールバックを組み込んだ実装 | `node samples/03-guarded-hybrid-agent.ts` |

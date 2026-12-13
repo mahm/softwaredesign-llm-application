@@ -4,13 +4,13 @@ import { TypeSafeClient } from "@typesafe-ai/sdk";
 import type { Page } from "playwright";
 import { startPortalServer } from "../server/app.ts";
 import {
-  DEFAULT_TASK,
   executeAction,
   getOpenRouterClient,
   launchBrowser,
   observePage,
   type ActionHistoryItem,
 } from "./browser.ts";
+import { DEFAULT_TASK } from "./constants.ts";
 import {
   decideWithDeepSeek,
   isValidTarget,

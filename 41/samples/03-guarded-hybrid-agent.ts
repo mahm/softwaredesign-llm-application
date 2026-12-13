@@ -4,8 +4,6 @@ import { TypeSafeClient } from "@typesafe-ai/sdk";
 import type { Page } from "playwright";
 import { startPortalServer } from "../server/app.ts";
 import {
-  DEEPSEEK_MODEL,
-  DEFAULT_TASK,
   executeAction,
   generateFieldText,
   getOpenRouterClient,
@@ -15,6 +13,7 @@ import {
   type OperationType,
   type PageObservation,
 } from "./browser.ts";
+import { DEFAULT_TASK, LANGUAGE_MODEL } from "./constants.ts";
 import { decideWithJev } from "./02-jev-action-loop.ts";
 
 const MAX_STEPS = 12;
@@ -72,7 +71,7 @@ export async function decideWithDeepSeek(params: {
   const started = performance.now();
   const completion = await params.openRouter.chat.send({
     chatRequest: {
-      model: DEEPSEEK_MODEL,
+      model: LANGUAGE_MODEL,
       messages: [
         {
           role: "system",

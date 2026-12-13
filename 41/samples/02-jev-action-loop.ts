@@ -10,17 +10,16 @@ import {
 } from "@typesafe-ai/sdk";
 import { startPortalServer } from "../server/app.ts";
 import {
-  DEFAULT_TASK,
   executeAction,
   generateFieldText,
   getOpenRouterClient,
-  JEV_MODEL,
   launchBrowser,
   observePage,
   type ActionHistoryItem,
   type OperationType,
   type PageObservation,
 } from "./browser.ts";
+import { DECISION_MODEL, DEFAULT_TASK } from "./constants.ts";
 
 const MAX_STEPS = 12;
 
@@ -110,7 +109,7 @@ export async function decideWithJev(params: {
 
   const started = performance.now();
   const res = await client.systemOne({
-    model: JEV_MODEL,
+    model: DECISION_MODEL,
     state: {
       task,
       page: {
