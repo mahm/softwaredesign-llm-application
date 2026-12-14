@@ -192,10 +192,13 @@ export async function runHybridAgent(params: {
       llmOutputTokens += llm.outputTokens;
       totalModelLatencyMs += llm.latencyMs;
 
+      const sameClickTarget =
+        jev.operation === "CLICK" && llm.operation === "CLICK" && llm.targetKey === jev.targetKey;
       operation = llm.operation;
       targetKey = llm.targetKey;
       text = llm.text;
-      isIrreversible = llm.operation === "CLICK" && (llm.isIrreversible || isIrreversible);
+      isIrreversible =
+        llm.operation === "CLICK" && (llm.isIrreversible || (sameClickTarget && isIrreversible));
       decidedBy = "deepseek";
       if (verbose) {
         console.log(
